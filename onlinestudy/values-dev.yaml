@@ -1,0 +1,17 @@
+global:
+  environment: dev
+
+backend:
+  replicaCount: 1
+  env:
+    - name: SPRING_PROFILES_ACTIVE
+      value: dev
+
+frontend:
+  replicaCount: 2
+
+ingress:
+  host: dev.onlinestudy.local
+
+autoscaling:
+  enabled: false

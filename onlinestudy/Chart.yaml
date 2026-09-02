@@ -1,0 +1,13 @@
+
+apiVersion: v2
+name: onlinestudy
+description: Helm chart for deploying Online Study system (Frontend + Backend)
+
+type: application
+
+version: 0.1.0
+appVersion: "1.0"
+
+maintainers:
+  - name: Nguyen Xuan Anh
+    email: nguyeanhxuan2712@gmail.com

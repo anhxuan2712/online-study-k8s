@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "onlinestudy.fullname" . }}-frontend
+  labels:
+{{- include "onlinestudy.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.frontend.replicaCount }}
+  selector:
+    matchLabels:
+{{- include "onlinestudy.labels" . | nindent 6 }}
+  template:
+    metadata:
+      labels:
+{{- include "onlinestudy.labels" . | nindent 8 }}
+    spec:
+      containers:
+        - name: frontend
+          image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
+          imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
+          ports:
+            - containerPort: {{ .Values.frontend.port }}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "onlinestudy.fullname" . }}-frontend
+  labels:
+{{- include "onlinestudy.labels" . | nindent 4 }}
+spec:
+  type: ClusterIP
+  selector:
+{{- include "onlinestudy.labels" . | nindent 4 }}
+  ports:
+    - port: {{ .Values.frontend.service.port }}
+      targetPort: {{ .Values.frontend.port }}
